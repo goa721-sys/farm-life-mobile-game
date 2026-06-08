@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#8fd14f" />
+  <title>Harvest Hollow — Cozy Farm Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Boot / splash -->
+  <div id="splash" class="splash">
+    <div class="splash-card">
+      <div class="splash-logo" aria-hidden="true"></div>
+      <h1 class="splash-title">Harvest Hollow</h1>
+      <p class="splash-tag">Cozy Farm Life</p>
+      <div class="splash-bar"><div class="splash-fill"></div></div>
+      <p class="splash-hint">Restoring your countryside farm…</p>
+    </div>
+  </div>
+
+  <!-- Phone frame -->
+  <div class="device" id="device">
+    <div class="screen" id="screen">
+
+      <!-- ===================== GAME WORLD (Farm) ===================== -->
+      <main id="farmScreen" class="world">
+        <div class="sky" id="sky"></div>
+        <div class="parallax-hills" aria-hidden="true"></div>
+
+        <!-- The farm scene is drawn here -->
+        <div class="scene-wrap" id="sceneWrap">
+          <div class="scene" id="scene">
+            <!-- decorations + buildings injected by farm.js -->
+            <div class="decor-layer" id="decorLayer"></div>
+            <!-- crop plot grid injected by farm.js -->
+            <div class="plot-grid" id="plotGrid"></div>
+            <div class="fx-layer" id="fxLayer"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ===================== TOP HUD ===================== -->
+      <header class="hud-top" id="hudTop">
+        <div class="hud-left">
+          <button class="avatar-btn" id="avatarBtn" aria-label="Player profile">
+            <span class="avatar-face">🧑‍🌾</span>
+            <span class="lvl-badge" id="lvlBadge">1</span>
+          </button>
+          <div class="xp-wrap">
+            <div class="xp-name" id="playerName">Farmer Robin</div>
+            <div class="xp-bar"><div class="xp-fill" id="xpFill"></div><span class="xp-text" id="xpText">0/100</span></div>
+          </div>
+        </div>
+
+        <div class="hud-resources">
+          <div class="res-pill coins" id="coinPill" title="Coins">
+            <span class="res-ic coin-ic"></span><span id="coinVal">0</span>
+          </div>
+          <div class="res-pill gems" id="gemPill" title="Gems">
+            <span class="res-ic gem-ic"></span><span id="gemVal">0</span>
+          </div>
+          <div class="res-pill energy" id="energyPill" title="Energy">
+            <span class="res-ic energy-ic"></span><span id="energyVal">0</span>
+          </div>
+        </div>
+
+        <div class="hud-env">
+          <button class="env-pill" id="weatherPill" title="Weather"><span id="weatherIc">☀️</span></button>
+          <button class="env-pill" id="timePill" title="Time of day"><span id="timeIc">🌤️</span><span id="timeVal" class="time-val">Day</span></button>
+        </div>
+      </header>
+
+      <!-- ===================== LEFT QUEST / ORDER CARDS ===================== -->
+      <aside class="rail rail-left" id="railLeft"></aside>
+
+      <!-- ===================== RIGHT SERVICE BUTTONS ===================== -->
+      <aside class="rail rail-right" id="railRight">
+        <button class="round-btn" data-modal="mail" aria-label="Mail"><span class="rb-ic">✉️</span><span class="rb-dot" id="mailDot">2</span></button>
+        <button class="round-btn" data-modal="gifts" aria-label="Gifts"><span class="rb-ic">🎁</span></button>
+        <button class="round-btn" data-modal="events" aria-label="Events"><span class="rb-ic">🎏</span><span class="rb-dot">!</span></button>
+        <button class="round-btn pulse" data-modal="delivery" aria-label="Delivery Hub"><span class="rb-ic">🚚</span><span class="rb-dot" id="deliveryDot" hidden>0</span></button>
+      </aside>
+
+      <!-- ===================== SEED TRAY (contextual) ===================== -->
+      <div class="seed-tray" id="seedTray" hidden>
+        <div class="seed-tray-head">
+          <span>Plant a seed</span>
+          <button class="tray-close" id="seedTrayClose" aria-label="Close">✕</button>
+        </div>
+        <div class="seed-tray-list" id="seedTrayList"></div>
+      </div>
+
+      <!-- ===================== TOAST / FLOAT FX ===================== -->
+      <div class="toast-wrap" id="toastWrap"></div>
+
+      <!-- ===================== BOTTOM MENU ===================== -->
+      <nav class="dock" id="dock">
+        <button class="dock-btn" data-screen="shop"><span class="dock-ic">🛒</span><span class="dock-lbl">Shop</span></button>
+        <button class="dock-btn" data-screen="inventory"><span class="dock-ic">🧺</span><span class="dock-lbl">Barn</span></button>
+        <button class="dock-btn" data-screen="craft"><span class="dock-ic">🍯</span><span class="dock-lbl">Craft</span></button>
+        <button class="dock-btn dock-home" data-screen="farm"><span class="dock-ic">🏡</span><span class="dock-lbl">Farm</span></button>
+        <button class="dock-btn" data-screen="orders"><span class="dock-ic">📋</span><span class="dock-lbl">Orders</span></button>
+        <button class="dock-btn" data-screen="town"><span class="dock-ic">🏘️</span><span class="dock-lbl">Town</span></button>
+        <button class="dock-btn" data-screen="album"><span class="dock-ic">📖</span><span class="dock-lbl">Album</span></button>
+      </nav>
+
+      <!-- ===================== MODAL HOST ===================== -->
+      <div class="modal-host" id="modalHost" hidden>
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <section class="sheet" id="sheet" role="dialog" aria-modal="true">
+          <div class="sheet-head">
+            <h2 class="sheet-title" id="sheetTitle">Title</h2>
+            <button class="sheet-close" id="sheetClose" aria-label="Close">✕</button>
+          </div>
+          <div class="sheet-tabs" id="sheetTabs"></div>
+          <div class="sheet-body" id="sheetBody"></div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/farm.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
